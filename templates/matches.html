@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block content %}
+<h1>Matches Kamu</h1>
+{% if matches %} {% for item in matches %}
+<div class="match-card">
+  <img src="{{ url_for('static', filename=(item.user.photo_path or 'https://via.placeholder.com/100?text=' + item.user.username) ) }}" alt="Foto {{ item.user.username }}" style="width: 80px; height: 80px; border-radius: 50%" />
+  <div class="match-info">
+    <h3>{{ item.user.username }}</h3>
+    <p>{{ item.last_message }}</p>
+  </div>
+  <a href="{{ url_for('chat', match_id=item.match.id) }}" class="chat-btn">Buka Chat</a>
+</div>
+{% endfor %} {% else %}
+<p>Belum ada match. Swipe yuk!</p>
+{% endif %} {% endblock %}

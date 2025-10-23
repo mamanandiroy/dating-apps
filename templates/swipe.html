@@ -1,0 +1,19 @@
+{% extends "base.html" %} {% block content %}
+<h1>Swipe untuk Match</h1>
+<div id="swipe-container">
+  {% for user in users %}
+  <div class="card" data-user-id="{{ user.id }}">
+    <img src="{{ url_for('static', filename=(user.photo_path or 'https://via.placeholder.com/300x400?text=' + user.username) ) }}" alt="Foto {{ user.username }}" style="width: 100%; height: auto; border-radius: 10px" />
+    <div class="card-content">
+      <h3 class="username">{{ user.username }}</h3>
+      <p class="bio">{{ user.bio or 'Halo!' }}</p>
+      <p class="interests"><i class="fas fa-heart"></i> {{ user.interests or 'Misterius' }}</p>
+    </div>
+    <div class="actions">
+      <button onclick="swipe('left', {{ user.id }})"><i class="fas fa-times"></i> Nope</button>
+      <button onclick="swipe('right', {{ user.id }})"><i class="fas fa-heart"></i> Like</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

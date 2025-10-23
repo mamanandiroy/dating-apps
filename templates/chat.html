@@ -1,0 +1,62 @@
+{% extends "base.html" %} {% block content %}
+<div class="chat-container">
+  <div class="chat-header">
+    <h1><i class="fas fa-comments"></i> Chat dengan {{ other_user.username }}</h1>
+  </div>
+
+  <div id="messages" class="messages-container">
+    {% for msg in messages %}
+    <div class="message {{ 'sent' if msg.sender_id == current_user.id else 'received' }}">
+      <div class="message-content">
+        <strong>{{ msg.sender.username if msg.sender_id != current_user.id else 'Anda' }}:</strong>
+        {{ msg.content }}
+      </div>
+      <small class="message-time">{{ msg.timestamp.strftime('%H:%M') }}</small>
+    </div>
+    {% endfor %}
+    <div id="typing-indicator" class="typing-indicator" style="display: none"><i class="fas fa-typing"></i> Sedang mengetik...</div>
+  </div>
+
+  <form id="chat-form" class="chat-form">
+    <input type="hidden" id="room" value="{{ room }}" />
+    <input type="hidden" id="receiver_id" value="{{ other_user.id }}" />
+
+    <div class="input-area">
+      <!-- Tombol Emoji -->
+      <button type="button" id="emoji-btn" class="btn-modern btn-secondary emoji-btn">
+        <i class="fas fa-smile"></i>
+      </button>
+
+      <!-- Input Pesan -->
+      <input type="text" id="message-input" placeholder="Ketik pesan..." class="input-modern message-input" />
+
+      <!-- Tombol Kirim -->
+      <button type="submit" class="btn-send">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+
+      <!-- Emoji Picker -->
+      <div id="emoji-picker" class="emoji-picker">
+        <span onclick="insertEmoji('😊')">😊</span>
+        <span onclick="insertEmoji('❤️')">❤️</span>
+        <span onclick="insertEmoji('😂')">😂</span>
+        <span onclick="insertEmoji('👍')">👍</span>
+        <span onclick="insertEmoji('🔥')">🔥</span>
+        <span onclick="insertEmoji('😀')">😀</span>
+        <span onclick="insertEmoji('😎')">😎</span>
+        <span onclick="insertEmoji('😍')">😍</span>
+        <span onclick="insertEmoji('🤔')">🤔</span>
+        <span onclick="insertEmoji('🙌')">🙌</span>
+        <span onclick="insertEmoji('🎉')">🎉</span>
+        <span onclick="insertEmoji('🥰')">🥰</span>
+        <span onclick="insertEmoji('😘')">😘</span>
+        <span onclick="insertEmoji('🤗')">🤗</span>
+        <span onclick="insertEmoji('😜')">😜</span>
+        <span onclick="insertEmoji('👏')">👏</span>
+        <span onclick="insertEmoji('🌟')">🌟</span>
+        <span onclick="insertEmoji('💕')">💕</span>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

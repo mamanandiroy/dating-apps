@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block content %}
+<div class="profile-container">
+  <div class="profile-header">
+    <h1><i class="fas fa-user-edit"></i> Profil Saya</h1>
+  </div>
+
+  <!-- Info Profil -->
+  <div class="profile-info-card">
+    <h2><i class="fas fa-user"></i> Informasi Profil</h2>
+    <div class="profile-avatar">
+      {% if user.photo_path %}
+      <img src="{{ url_for('static', filename=user.photo_path) }}" alt="Foto Profil" class="profile-img" />
+      {% else %}
+      <div class="profile-placeholder">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      {% endif %}
+    </div>
+    <div class="profile-details">
+      <h3 class="username">{{ user.username }}</h3>
+      <p class="bio"><i class="fas fa-info-circle"></i> Bio: {{ user.bio or 'Belum ada' }}</p>
+      <p class="interests"><i class="fas fa-heart"></i> Interests: {{ user.interests or 'Belum ada' }}</p>
+      <p class="location"><i class="fas fa-map-marker-alt"></i> Lokasi: {{ user.location or 'Belum diisi' }}</p>
+    </div>
+  </div>
+  <!-- Form Update Profil -->
+  <div class="profile-form-card">
+    <h2><i class="fas fa-edit"></i> Update Profil</h2>
+    <form method="POST" enctype="multipart/form-data" id="profile-form" class="form-modern">
+      <div class="photo-upload-group">
+        <div class="photo-preview-container">
+          <label for="photo-input" class="photo-upload-btn"> <i class="fas fa-camera"></i> Ganti Foto </label>
+          <input type="file" name="photo" id="photo-input" accept="image/*" class="input-hidden" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <textarea name="bio" placeholder="Bio singkat" class="input-modern textarea-modern" rows="4">{{ user.bio }}</textarea>
+        <i class="fas fa-info-circle input-icon"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="interests" placeholder="Interests (pisah koma)" class="input-modern" value="{{ user.interests or '' }}" />
+        <i class="fas fa-heart input-icon"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="location" placeholder="Lokasi" class="input-modern" value="{{ user.location or '' }}" />
+        <i class="fas fa-map-marker-alt input-icon"></i>
+      </div>
+
+      <button type="submit" class="btn-modern btn-primary">
+        <span class="btn-text">Update Profil & Upload Foto</span>
+        <div class="btn-loader" id="btn-loader"></div>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
